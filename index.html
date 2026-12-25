@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Star Drift — Single-Screen Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud" aria-label="Game status">
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BEST</span>
+        <span id="high-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">COMBO</span>
+        <span id="combo" class="hud-value accent">x1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">LIVES</span>
+        <span id="lives" class="hud-value danger">♥♥♥</span>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <canvas id="game-canvas" aria-label="Star Drift arcade game canvas"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <h1 id="overlay-title">STAR DRIFT</h1>
+          <p id="overlay-subtitle" class="subtitle">
+            Collect glowing stars, build your combo, and dodge the rogue drones.
+          </p>
+          <p class="controls-hint">
+            <kbd>WASD</kbd> / <kbd>↑↓←→</kbd> or drag/touch to move &middot; <kbd>P</kbd> to pause
+          </p>
+          <div id="final-stats" class="final-stats hidden">
+            <div>Score: <strong id="final-score">0</strong></div>
+            <div>Wave: <strong id="final-wave">1</strong></div>
+          </div>
+          <button id="start-btn" type="button" class="btn-primary">PLAY</button>
+        </div>
+      </div>
+
+      <div id="pause-banner" class="pause-banner hidden">PAUSED</div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
